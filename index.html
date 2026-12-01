@@ -130,15 +130,15 @@
       });
 
       launchTimeElement.textContent =
-        "Saturday, December 5 at 1:00 PM Central Time — shown in your timezone as " +
+        "Sat, Dec 5th 1pm (ish) CST. But, your timezone has it as" +
         launchTimeFormatter.format(launchDate);
 
       function updateCountdown() {
         const remaining = launchDate.getTime() - Date.now();
 
         if (remaining <= 0) {
-          countdownElement.textContent = "GvCode is here!";
-          countdownElement.setAttribute("aria-label", "GvCode is here");
+          countdownElement.textContent = "GvCode is here! Although... it's not <i>fully setup yet...</i>";
+          countdownElement.setAttribute("aria-label", "GvCode is here! Although... it's not <i>fully setup yet...</i>");
           return;
         }
 
