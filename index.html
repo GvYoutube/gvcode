@@ -5,30 +5,158 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GvCode</title>
     <style>
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
+      :root {
         font-family: Arial, sans-serif;
         background: #f4f4f5;
+        color: #18181b;
+      }
+
+      body {
+        box-sizing: border-box;
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        padding: 1.5rem;
+        place-items: center;
       }
 
       .card {
+        box-sizing: border-box;
+        width: min(100%, 36rem);
         padding: 2rem;
         border-radius: 12px;
         background: #fff;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
         text-align: center;
       }
+
+      .logo {
+        width: min(100%, 12rem);
+        height: auto;
+      }
+
+      h1 {
+        margin-bottom: 0.5rem;
+      }
+
+      .countdown {
+        margin: 2rem 0;
+        padding: 1.5rem;
+        border-radius: 10px;
+        background: #f4f4f5;
+      }
+
+      .countdown h2,
+      .todo-section h2 {
+        margin-top: 0;
+      }
+
+      #countdown {
+        margin: 0.75rem 0;
+        font-size: clamp(1.75rem, 8vw, 2.5rem);
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+      }
+
+      #launch-time {
+        margin-bottom: 0;
+        color: #52525b;
+      }
+
+      .todo-section {
+        margin-top: 2rem;
+        text-align: left;
+      }
+
+      .todo-section h2 {
+        text-align: center;
+      }
+
+      .todo-section ul {
+        display: grid;
+        gap: 0.5rem;
+        margin: 1rem 0 0;
+        padding-left: 1.5rem;
+      }
+
+      .todo-section li {
+        padding: 0.5rem 0;
+      }
+
+      @media (max-width: 480px) {
+        .card {
+          padding: 1.25rem;
+        }
+      }
     </style>
   </head>
   <body>
     <main class="card">
-      <img src="GvCodeLogo.svg" />
+      <img class="logo" src="GvCodeLogo.svg" alt="GvCode logo" />
       <h1>GvCode</h1>
-      <p>GvCode is coming soon. GvCode is a in progress Git forge based with Forgejo.</p>
-      <p>The server is (almost?) here. This page will update with updates soon if any! You'll know when GvCode is here once there's a countdown.</p>
+      <p>GvCode is ever so close!</p>
+
+      <section class="countdown" aria-labelledby="countdown-heading">
+        <h2 id="countdown-heading">December 5th, 1-ish PM: GvCode (should, hopefully) goes live.</h2>
+        <p id="countdown" role="timer" aria-label="Time remaining"></p>
+        <p id="launch-time"></p>
+      </section>
+
+      <section class="todo-section" aria-labelledby="todo-heading">
+        <h2 id="todo-heading">THINGS TO FINISH UP:</h2>
+        <ul>
+          <li><s>Find the damn Raspberry Pi for the remainder of the year</s></li>
+          <li>Finish setting up the server</li>
+          <li>Configure the Forgejo instance</li>
+          <li>Get the USB to SATA adapter delivered</li>
+          <li>Get GvCode online.</li>
+        </ul>
+      </section>
     </main>
+
+    <script>
+      const launchDate = new Date("2026-12-05T19:00:00Z");
+      const countdownElement = document.querySelector("#countdown");
+      const launchTimeElement = document.querySelector("#launch-time");
+
+      const launchTimeFormatter = new Intl.DateTimeFormat(undefined, {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        timeZoneName: "short",
+      });
+
+      launchTimeElement.textContent =
+        "Saturday, December 5 at 1:00 PM Central Time — shown in your timezone as " +
+        launchTimeFormatter.format(launchDate);
+
+      function updateCountdown() {
+        const remaining = launchDate.getTime() - Date.now();
+
+        if (remaining <= 0) {
+          countdownElement.textContent = "GvCode is here!";
+          countdownElement.setAttribute("aria-label", "GvCode is here");
+          return;
+        }
+
+        const days = Math.floor(remaining / 86_400_000);
+        const hours = Math.floor((remaining % 86_400_000) / 3_600_000);
+        const minutes = Math.floor((remaining % 3_600_000) / 60_000);
+        const seconds = Math.floor((remaining % 60_000) / 1_000);
+
+        countdownElement.textContent =
+          `${days}d ${hours}h ${minutes}m ${seconds}s`;
+        countdownElement.setAttribute(
+          "aria-label",
+          `${days} days, ${hours} hours, ${minutes} minutes, and ${seconds} seconds remaining`
+        );
+      }
+
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+    </script>
   </body>
 </html>
