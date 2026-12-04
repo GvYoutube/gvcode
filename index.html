@@ -97,25 +97,15 @@
       <p>GvCode is ever so close!</p>
 
       <section class="countdown" aria-labelledby="countdown-heading">
-        <h2 id="countdown-heading">December 5th, 1-ish PM: GvCode (should, hopefully) goes live.</h2>
-        <p id="countdown" role="timer" aria-label="Time remaining"></p>
-        <p id="launch-time"></p>
-      </section>
-
-      <section class="todo-section" aria-labelledby="todo-heading">
-        <h2 id="todo-heading">THINGS TO FINISH UP:</h2>
-        <ul>
-          <li><s>Find the damn Raspberry Pi for the remainder of the year</s></li>
-          <li>Finish setting up the server</li>
-          <li>Configure the Forgejo instance</li>
-          <li>Get the USB to SATA adapter delivered</li>
-          <li>Get GvCode online.</li>
-        </ul>
-      </section>
+  <h2 id="countdown-heading">GvCode is on pause</h2>
+  <p>We are sad to announce that GvCode is on pause yet again. The HDD we used has officially died and we must remake the instance. RIP The TOSHIBA MQ01ABD075
+</p>
+        <img src="https://i.ebayimg.com/images/g/PZUAAOSws6ZZ~Axc/s-l1600.webp"
+</section>
     </main>
 
-    <script>
-      const launchDate = new Date("2026-12-03T20:00:00");
+  <!--  <script>
+      const launchDate = new Date("2026-12-05T19:00:00Z");
       const countdownElement = document.querySelector("#countdown");
       const launchTimeElement = document.querySelector("#launch-time");
 
@@ -130,8 +120,8 @@
       });
 
       launchTimeElement.textContent =
-        "Today is " +
-        launchTimeFormatter.format(launchDate); + "and GvCode is almost here. It'll take maybe a day or so for domain, but we're so ready."
+        "Sat, Dec 5th 1pm (ish) CST. But, your timezone has it as" +
+        launchTimeFormatter.format(launchDate);
 
       function updateCountdown() {
         const remaining = launchDate.getTime() - Date.now();
@@ -157,6 +147,6 @@
 
       updateCountdown();
       window.setInterval(updateCountdown, 1000);
-    </script>
+    </script> -->
   </body>
 </html>
