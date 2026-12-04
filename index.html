@@ -115,7 +115,7 @@
     </main>
 
     <script>
-      const launchDate = new Date("2026-12-05T19:00:00Z");
+      const launchDate = new Date("2026-12-03T20:00:00");
       const countdownElement = document.querySelector("#countdown");
       const launchTimeElement = document.querySelector("#launch-time");
 
@@ -130,8 +130,8 @@
       });
 
       launchTimeElement.textContent =
-        "Sat, Dec 5th 1pm (ish) CST. But, your timezone has it as" +
-        launchTimeFormatter.format(launchDate);
+        "Today is " +
+        launchTimeFormatter.format(launchDate); + "and GvCode is almost here. It'll take maybe a day or so for domain, but we're so ready."
 
       function updateCountdown() {
         const remaining = launchDate.getTime() - Date.now();
